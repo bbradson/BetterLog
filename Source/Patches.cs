@@ -6,6 +6,9 @@
 #if !V1_3 && !V1_4
 #define V1_5_OR_LATER
 #endif
+#if V1_6
+#define V1_6_OR_LATER
+#endif
 
 using System.Linq;
 using System.Linq.Expressions;
@@ -253,13 +256,13 @@ public class Patches : ClassWithFishPatches
 		public override string Name { get; } = "Modify Log Limit";
 
 		public override string Description { get; }
-			= "RimWorld normally stops logging after 1000 messages. This allows changing that number. Use the slider "
+			= "RimWorld normally stops logging after 10000 messages (1000 in older versions). This allows changing that number. Use the slider "
 			+ "below to set the new value.";
 
 		public override Delegate TargetMethodGroup { get; } = Log.Notify_MessageReceivedThreadedInternal;
 
 		public static CodeInstructions Transpiler(CodeInstructions codes)
-			=> codes.Replace(static code => code.operand is 1000, static code => FishTranspiler
+			=> codes.Replace(static code => code.operand is 10000, static code => FishTranspiler
 				.PropertyGetter(typeof(Settings), nameof(Settings.LoggingLimit))
 				.WithLabelsAndBlocks(code));
 	}
